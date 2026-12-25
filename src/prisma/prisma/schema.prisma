@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id        Int      @id @default(autoincrement())
+  name      String
+  roll      Int      @unique
+  classId   Int
+  createdAt DateTime @default(now())
+  results   Result[]
+  class     Class    @relation(fields: [classId], references: [id])
+}
+
+model Class {
+  id        Int       @id @default(autoincrement())
+  name      String
+  createdAt DateTime  @default(now())
+  students  Student[]
+}
+
+model Exam {
+  id             Int      @id @default(autoincrement())
+  name           String
+  examNameBangla String
+  mark           Int
+  percentage     Int
+  createdAt      DateTime @default(now())
+  results        Result[]
+}
+
+model Subject {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  results   Result[]
+}
+
+model Result {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  subjectId Int
+  examId    Int
+  mark      Int
+  createdAt DateTime @default(now())
+  exam      Exam     @relation(fields: [examId], references: [id])
+  student   Student  @relation(fields: [studentId], references: [id])
+  subject   Subject  @relation(fields: [subjectId], references: [id])
+}
+
+model ClassResult {
+  id             Int      @id @default(autoincrement())
+  className      String   @map("class")
+  roll           Int
+  studentName    String
+  examName       String
+  examYear       Int
+  abhikkhaMarks  Float
+  mcqMarks       Float
+  creativeMarks  Float
+  totalMarks     Float
+  convertedMarks Float
+  finalMarks     Float
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([className, roll, examName, examYear])
+}
