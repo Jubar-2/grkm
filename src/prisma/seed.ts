@@ -49,12 +49,10 @@ async function main() {
       roll,
       classId: classes.get(grade)!,
     };
-    const existing = await prisma.student.findUnique({
+    const existing = await prisma.student.findFirst({
       where: {
-        classId_roll: {
-          classId: data.classId,
-          roll,
-        },
+        classId: data.classId,
+        roll,
       },
       select: { id: true },
     });

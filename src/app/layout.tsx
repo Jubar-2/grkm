@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { ToastProvider } from "@/components/ui/toast";
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ToastProvider>
-          <SidebarShell>{children}</SidebarShell>
+          <Suspense fallback={null}>
+            <SidebarShell>{children}</SidebarShell>
+          </Suspense>
         </ToastProvider>
       </body>
     </html>

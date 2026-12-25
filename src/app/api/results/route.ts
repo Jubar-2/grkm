@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Prisma } from "@prisma/client";
+import { Prisma, type ClassResult } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   calculateResultMarks,
@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const enriched = records.map((record) => {
+    const enriched = records.map((record: ClassResult) => {
       const matchedName = studentNameByClassAndRoll.get(
         `${record.className}::${record.roll}`,
       );
